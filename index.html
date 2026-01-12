@@ -1,0 +1,4107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AR Lua de Prata - Joias em Prata 925 de alta qualidade em Itapajé, CE. Elegância e sofisticação em cada detalhe.">
+    <meta name="keywords" content="joias prata 925, joalheria Itapajé, prata 925 Ceará, joias femininas, Ana Ribeiro">
+    <title>AR Lua de Prata | Joias em Prata 925 - Itapajé, CE</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== CSS VARIABLES ==================== */
+        :root {
+            /* Colors */
+            /* mudando cor de prata clara para cinza escuro */
+            --color-primary: #5C5C5C;
+            --color-primary-dark: #4A4A4A;
+            --color-primary-light: #7A7A7A;
+            --color-accent: #5C5C5C;
+            --color-accent-light: #6B6B6B;
+            --color-bg: #FAFAFA;
+            --color-bg-secondary: #F5F5F5;
+            --color-text: #2C2C2C;
+            --color-text-light: #6B6B6B;
+            --color-white: #FFFFFF;
+            --color-black: #1A1A1A;
+            --color-border: #E0E0E0;
+            --color-shadow: rgba(0, 0, 0, 0.08);
+            --color-shadow-hover: rgba(0, 0, 0, 0.15);
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px var(--color-shadow);
+            --shadow-md: 0 4px 16px var(--color-shadow);
+            --shadow-lg: 0 8px 32px var(--color-shadow);
+            --shadow-xl: 0 16px 48px var(--color-shadow);
+        }
+        
+        /* ==================== RESET & BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-base);
+        }
+        
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition-base);
+        }
+        
+        /* ==================== UTILITY CLASSES ==================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+        
+        .section {
+            padding: var(--spacing-xl) 0;
+            position: relative;
+        }
+        
+        /* Adicionando efeito de shimmer nos títulos de seção */
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-black);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--color-accent), var(--color-accent-light), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 0.6;
+                width: 80px;
+            }
+            50% {
+                opacity: 1;
+                width: 120px;
+            }
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-lg);
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            transition: var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transition: width var(--transition-base);
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            width: 100%;
+        }
+        
+        /* Adicionando efeito de gradiente animado nos botões primários */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: var(--color-white);
+            box-shadow: 0 4px 16px rgba(139, 115, 85, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: buttonShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes buttonShine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            50%, 100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(139, 115, 85, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+        
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ==================== HEADER ==================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all var(--transition-base);
+            border-bottom: 2px solid transparent;
+        }
+        
+        /* Adicionando estilos para navbar que muda com seções */
+        .header.section-inicio {
+            border-bottom-color: #FFC0CB;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,192,203,0.03) 100%);
+        }
+
+        .header.section-catalogo {
+            border-bottom-color: var(--color-accent);
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(139,115,85,0.03) 100%);
+        }
+
+        .header.section-cuidados {
+            border-bottom-color: #87CEEB;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(135,206,235,0.03) 100%);
+        }
+
+        .header.section-sobre {
+            border-bottom-color: #DEB887;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(222,184,135,0.05) 100%);
+        }
+
+        .header.section-blog {
+            border-bottom-color: #FFD700;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,215,0,0.03) 100%);
+        }
+
+        .header.section-depoimentos {
+            border-bottom-color: #DDA0DD;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(221,160,221,0.03) 100%);
+        }
+
+        .header.section-contato {
+            border-bottom-color: #98D8C8;
+            background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(152,216,200,0.03) 100%);
+        }
+        
+        .header.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-black);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition-base);
+        }
+        
+        .logo:hover {
+            color: var(--color-accent);
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+            color: var(--color-accent);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        /* Adicionando animações suaves para hover nos links de navegação */
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--color-text);
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all var(--transition-base);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+            transition: width var(--transition-base);
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+            color: var(--color-text);
+            cursor: pointer;
+            transition: var(--transition-base);
+            position: relative;
+        }
+        
+        .nav-icon:hover {
+            color: var(--color-accent);
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--color-accent);
+            color: var(--color-white);
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-black);
+            transition: var(--transition-base);
+        }
+        
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+            padding-top: 80px;
+        }
+        
+        /* Adicionando efeito parallax sutil no hero */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(192, 192, 192, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 115, 85, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, 50px) rotate(180deg); }
+        }
+        
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            animation: slideInLeft 1s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: var(--color-accent);
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--color-black);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title .highlight {
+            color: var(--color-accent);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--color-text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            position: relative;
+            animation: slideInRight 1s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 115, 85, 0.1), transparent);
+            z-index: 1;
+        }
+        
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .hero-image-wrapper:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* ==================== CATALOG SECTION ==================== */
+        .catalog {
+            background: var(--color-white);
+        }
+        
+        .catalog-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+        
+        /* Melhorando filtros do catálogo com efeito de onda */
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            background: var(--color-bg);
+            color: var(--color-text);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all var(--transition-base);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(139, 115, 85, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+        
+        .filter-btn:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: var(--color-white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(139, 115, 85, 0.4);
+            border-color: var(--color-accent-light);
+        }
+        
+        .catalog-search {
+            max-width: 500px;
+            margin: 0 auto var(--spacing-lg);
+            position: relative;
+        }
+        
+        .catalog-search input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 2px solid var(--color-border);
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition-base);
+        }
+        
+        .catalog-search input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.1);
+        }
+        
+        .catalog-search i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-light);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* Melhorando efeitos visuais dos cards de produtos */
+        .product-card {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            position: relative;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 115, 85, 0.05), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+            pointer-events: none;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-accent-light);
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            background: var(--color-bg);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        /* Adicionando efeito de brilho nos badges */
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: var(--color-white);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.4);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 0 4px 12px rgba(139, 115, 85, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 20px rgba(139, 115, 85, 0.6);
+            }
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-category {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 0.8rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        /* Melhorando interatividade dos botões */
+        .btn-add-cart {
+            flex: 1;
+            padding: 0.9rem;
+            background: var(--color-black);
+            color: var(--color-white);
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-add-cart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-add-cart:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .btn-add-cart:hover {
+            background: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 115, 85, 0.4);
+        }
+        
+        .btn-add-cart:active {
+            transform: translateY(0);
+        }
+        
+        .btn-whatsapp {
+            padding: 0.9rem 1.2rem;
+            background: #25D366;
+            color: var(--color-white);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #20BA5A;
+            transform: translateY(-2px);
+        }
+        
+        /* ==================== CARE SECTION ==================== */
+        .care {
+            background: linear-gradient(135deg, #F5F5F5 0%, #FAFAFA 100%);
+        }
+        
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* Melhorando cards de cuidados com efeito de elevação */
+        .care-card {
+            background: var(--color-white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        
+        .care-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+            transform: scaleX(0);
+            transition: transform var(--transition-base);
+        }
+        
+        .care-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 115, 85, 0.03), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+        
+        .care-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-accent-light);
+        }
+        
+        .care-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .care-card:hover::after {
+            opacity: 1;
+        }
+        
+        .care-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--color-white);
+            transition: all var(--transition-base);
+            box-shadow: 0 4px 16px rgba(139, 115, 85, 0.3);
+        }
+        
+        .care-card:hover .care-icon {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 8px 24px rgba(139, 115, 85, 0.5);
+        }
+        
+        .care-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 1rem;
+        }
+        
+        .care-description {
+            color: var(--color-text-light);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        /* ==================== ABOUT SECTION ==================== */
+        .about {
+            background: var(--color-white);
+        }
+        
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+        
+        .about-image {
+            position: relative;
+        }
+        
+        .about-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .about-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 3px solid var(--color-accent);
+            border-radius: var(--radius-lg);
+            z-index: -1;
+        }
+        
+        .about-image-wrapper img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+        }
+        
+        .about-content h2 {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-content h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .about-content p {
+            color: var(--color-text-light);
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+        
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .about-feature i {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+        }
+        
+        .about-feature span {
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        
+        /* ==================== BLOG SECTION ==================== */
+        .blog {
+            background: linear-gradient(135deg, #F5F5F5 0%, #FAFAFA 100%);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: var(--spacing-lg);
+        }
+        
+        /* Melhorando cards do blog com efeito de profundidade */
+        .blog-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            border: 1px solid transparent;
+            position: relative;
+        }
+        
+        .blog-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(139, 115, 85, 0.05), transparent);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+            pointer-events: none;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-accent-light);
+        }
+        
+        .blog-card:hover::before {
+            opacity: 1;
+        }
+        
+        .blog-image {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        
+        .blog-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.3));
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+        
+        .blog-card:hover .blog-image::after {
+            opacity: 1;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.15) rotate(2deg);
+        }
+        
+        .blog-date {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--color-white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-accent);
+        }
+        
+        .blog-content {
+            padding: 2rem;
+        }
+        
+        .blog-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .blog-excerpt {
+            color: var(--color-text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .blog-link {
+            color: var(--color-accent);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all var(--transition-base);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .blog-link::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width var(--transition-base);
+        }
+        
+        .blog-link:hover {
+            gap: 1rem;
+            color: var(--color-accent-light);
+        }
+        
+        .blog-link:hover::before {
+            width: calc(100% - 1.5rem);
+        }
+
+        /* Adicionando estilos para o modal de artigos do blog */
+        /* ==================== BLOG MODAL ==================== */
+        .blog-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .blog-modal.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .blog-modal-content {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .blog-modal-header {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .blog-modal-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blog-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-base);
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .blog-modal-close:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+            transform: rotate(90deg);
+        }
+
+        .blog-modal-body {
+            padding: 2.5rem;
+        }
+
+        .blog-modal-date {
+            color: var(--color-accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .blog-modal-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .blog-modal-text {
+            color: var(--color-text);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .blog-modal-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-modal-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-black);
+            margin: 2rem 0 1rem;
+        }
+
+        .blog-modal-text ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-modal-text li {
+            margin-bottom: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            .blog-modal {
+                padding: 1rem;
+            }
+
+            .blog-modal-content {
+                max-height: 95vh;
+            }
+
+            .blog-modal-header {
+                height: 200px;
+            }
+
+            .blog-modal-body {
+                padding: 1.5rem;
+            }
+
+            .blog-modal-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* ==================== TESTIMONIALS SECTION ==================== */
+        .testimonials {
+            background: var(--color-white);
+            overflow: hidden;
+        }
+        
+        .testimonials-slider {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .testimonial-card.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .testimonial-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--color-accent);
+            overflow: hidden;
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-text {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--color-text);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .testimonial-text::before,
+        .testimonial-text::after {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--color-accent);
+            opacity: 0.3;
+        }
+        
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-text::after {
+            content: '"';
+            position: absolute;
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-black);
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-location {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-border);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .testimonial-dot.active {
+            background: var(--color-accent);
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        /* ==================== CONTACT SECTION ==================== */
+        .contact {
+            background: linear-gradient(135deg, #F5F5F5 0%, #FAFAFA 100%);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-black);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-info p {
+            color: var(--color-text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-base);
+        }
+        
+        .contact-item:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-item-content h4 {
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-item-content p {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+        
+        .contact-form {
+            background: var(--color-white);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition-base);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-submit {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: var(--color-white);
+            border-radius: var(--radius-sm);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 115, 85, 0.4);
+        }
+        
+        .contact-map {
+            margin-top: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 400px;
+        }
+        
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: linear-gradient(135deg, var(--color-black), var(--color-primary-dark));
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .footer-section h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent-light);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition-base);
+        }
+        
+        .footer-links a:hover {
+            color: var(--color-accent-light);
+            padding-left: 5px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-base);
+        }
+        
+        .social-icon:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Adding admin panel styles */
+        /* ==================== ADMIN PANEL ==================== */
+        .admin-access-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            z-index: 999;
+            display: none; /* Botão totalmente escondido */
+            transition: all 0.3s ease;
+        }
+
+        .admin-access-btn:hover {
+            /* background: linear-gradient(135deg, #f8e5d9 0%, #e6c9b3 100%); */ /* Removed and commented out */
+            /* transform: scale(1.05) translateY(-2px); */ /* Removed and commented out */
+            box-shadow: 0 6px 25px rgba(139, 115, 85, 0.6);
+            transform: rotate(90deg) scale(1.1); /* Added as per update */
+        }
+
+        /* .admin-access-btn:hover i {
+            animation: rotate 1s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        } */ /* Removed and commented out */
+
+        .admin-access-btn:active {
+            transform: rotate(90deg) scale(0.95);
+        }
+
+        .admin-login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            /* Adding pointer-events to prevent blocking clicks when modal is hidden */
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .admin-login-modal.active {
+            opacity: 1;
+            visibility: visible;
+            /* Enabling pointer-events when modal is active */
+            pointer-events: auto;
+        }
+
+        .admin-login-content {
+            background: var(--color-white);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            max-width: 400px;
+            width: 90%;
+            box-shadow: var(--shadow-xl);
+            transform: translateY(50px);
+            transition: transform 0.3s ease;
+        }
+
+        .admin-login-modal.active .admin-login-content {
+            transform: translateY(0);
+        }
+
+        .admin-login-content h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--color-black);
+            text-align: center;
+        }
+
+        /* CHANGE: Adding styles for email input field */
+        .admin-login-content input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-body);
+        }
+
+        .admin-login-content input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        
+        /* CHANGE: Adding error message styles */
+        .admin-login-error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: -1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .admin-login-error.show {
+            display: block;
+        }
+
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10001;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-base);
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .admin-panel-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        .admin-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-white);
+        }
+
+        .admin-close-btn {
+            background: #dc3545;
+            color: var(--color-white);
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: var(--transition-base);
+        }
+
+        .admin-close-btn:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .admin-sections {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .admin-section {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .admin-section h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-black);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .admin-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .admin-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .admin-form-group label {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .admin-form-group input,
+        .admin-form-group select,
+        .admin-form-group textarea {
+            padding: 0.8rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition-base);
+        }
+
+        .admin-form-group input:focus,
+        .admin-form-group select:focus,
+        .admin-form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        /* Adicionando estilos para abas no painel admin */
+        .admin-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .admin-tab {
+            padding: 0.8rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            cursor: pointer;
+            transition: var(--transition-base);
+            position: relative;
+        }
+
+        .admin-tab.active {
+            color: var(--color-accent);
+        }
+
+        .admin-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--color-accent);
+        }
+
+        .admin-tab:hover {
+            color: var(--color-accent);
+        }
+
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        .admin-products-list {
+            display: grid;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .admin-product-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--color-bg);
+            border-radius: var(--radius-sm);
+            align-items: center;
+        }
+
+        .admin-product-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+        }
+
+        .admin-product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-product-info p {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        .admin-delete-btn {
+            background: #dc3545;
+            color: var(--color-white);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: var(--transition-base);
+        }
+
+        .admin-delete-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+
+        .admin-restore-btn {
+            background: #28a745; /* Green for restore */
+            color: var(--color-white);
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: var(--transition-base);
+        }
+
+        .admin-restore-btn:hover {
+            background: #218838;
+            transform: scale(1.05);
+        }
+
+        .admin-add-btn {
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: var(--color-white);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition-base);
+            margin-top: 1rem;
+        }
+
+        .admin-add-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(139, 115, 85, 0.5);
+        }
+
+        /* CHANGE: Adicionando estilo para botão de exclusão de produto na grade */
+        .product-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(255, 68, 68, 0.3);
+        }
+
+        .product-delete-btn:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(255, 68, 68, 0.5);
+        }
+
+        .product-delete-btn i {
+            font-size: 14px;
+        }
+        
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            :root {
+                --spacing-lg: 3rem;
+                --spacing-xl: 4rem;
+            }
+            
+            .section {
+                padding: var(--spacing-lg) 0;
+            }
+            
+            .hero {
+                min-height: auto;
+                padding: 6rem 0 4rem;
+            }
+            
+            .hero-image-wrapper img,
+            .about-image-wrapper img {
+                height: 400px;
+            }
+            
+            .products-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-drawer {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            /* Responsividade para modal de produto */
+            .product-modal-content {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .product-modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .product-modal-price {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .nav-icons {
+                gap: 1rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        /* Adicionando estilos para modal de detalhes do produto */
+        .product-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            padding: 2rem;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .product-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-modal-content {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            max-width: 900px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            position: relative;
+            animation: slideUp 0.4s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-black);
+            color: var(--color-white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all var(--transition-base);
+            z-index: 10;
+        }
+        
+        .product-modal-close:hover {
+            background: var(--color-accent);
+            transform: rotate(90deg);
+        }
+        
+        .product-modal-image {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        
+        .product-modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-modal-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+            color: var(--color-white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.4);
+        }
+        
+        .product-modal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .product-modal-category {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+        
+        .product-modal-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--color-black);
+            line-height: 1.2;
+        }
+        
+        .product-modal-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+        
+        .product-modal-description {
+            color: var(--color-text);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        .product-modal-features {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .product-modal-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--color-text);
+        }
+        
+        .product-modal-features li i {
+            color: var(--color-accent);
+            font-size: 1.1rem;
+        }
+        
+        .product-modal-sizes {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .size-option {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-weight: 500;
+        }
+        
+        .size-option:hover,
+        .size-option.active {
+            border-color: var(--color-accent);
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+        
+        .product-modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+        }
+        
+        .product-modal-actions .btn-add-cart {
+            flex: 2;
+        }
+        
+        .product-modal-actions .btn-whatsapp {
+            flex: 1;
+        }
+
+        /* CHANGE: Adicionando estilos faltantes para o carrinho funcionar corretamente */
+        /* ==================== CART DRAWER & OVERLAY ==================== */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: -400px; /* Changed from -450px */
+            width: 400px; /* Changed from 450px */
+            height: 100%;
+            background: var(--color-white);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1); /* Changed from -4px 0 20px rgba(0, 0, 0, 0.1) */
+            z-index: 9999;
+            transition: right 0.3s ease; /* Changed transition duration */
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .cart-drawer.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-black);
+        }
+
+        .cart-close {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .cart-close:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+            transform: rotate(90deg);
+        }
+
+        .cart-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 3rem 1rem;
+            text-align: center;
+            color: var(--color-text-light);
+        }
+
+        .cart-empty i {
+            font-size: 4rem;
+            color: var(--color-border);
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 2px solid var(--color-border);
+            background: var(--color-bg);
+        }
+
+        .cart-summary {
+            margin-bottom: 1rem;
+        }
+
+        .cart-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .cart-summary-row.cart-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-black);
+            padding-top: 0.8rem;
+            border-top: 2px solid var(--color-border);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all var(--transition-base);
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--color-bg);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-info p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-accent);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .cart-item-remove {
+            background: transparent;
+            color: var(--color-text-light);
+            padding: 0.3rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: 1.2rem;
+        }
+
+        .cart-item-remove:hover {
+            color: #dc3545;
+            transform: scale(1.2);
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-white);
+            border-radius: var(--radius-sm);
+            padding: 0.3rem;
+        }
+
+        .cart-item-quantity button {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--color-border);
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-quantity button:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .cart-item-quantity span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <a href="#inicio" class="logo">
+                <i class="fas fa-moon"></i>
+                <span>AR Lua de Prata</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#inicio" class="nav-link active">Início</a></li>
+                    <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+                    <li><a href="#cuidados" class="nav-link">Cuidados</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <!-- Mudando "Blog" para "Tendências" -->
+                    <li><a href="#blog" class="nav-link">Tendências</a></li>
+                    <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <a href="https://www.instagram.com/ar.luadeprata/" target="_blank" class="nav-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/5585994034817" target="_blank" class="nav-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <button class="nav-icon" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <p class="hero-subtitle">Joias em Prata 925</p>
+                <h1 class="hero-title">
+                    Investir em detalhes é investir em <span class="highlight">você</span>
+                </h1>
+                <p class="hero-description">
+                    Cada joia é cuidadosamente selecionada para realçar sua beleza única. 
+                    Descubra peças atemporais que contam sua história com elegância e sofisticação.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn btn-primary">
+                        Ver Coleção
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/5585994034817?text=Olá! Gostaria de conhecer as joias da AR Lua de Prata" target="_blank" class="btn btn-secondary">
+                        <i class="fab fa-whatsapp"></i>
+                        Falar no WhatsApp
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="hero-image-wrapper">
+                    <img src="FOTO INICIAL SITE LOJA.jpeg" alt="Joias em Prata 925">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog section" id="catalogo">
+        <div class="container">
+            <h2 class="section-title">Nossa Coleção</h2>
+            <p class="section-subtitle">
+                Explore nossa seleção exclusiva de joias em Prata 925, 
+                criadas para mulheres que valorizam qualidade e elegância
+            </p>
+            
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-category="todos">Todos</button>
+                <button class="filter-btn" data-category="colares">Colares</button>
+                <button class="filter-btn" data-category="brincos">Brincos</button>
+                <button class="filter-btn" data-category="aneis">Anéis</button>
+                <button class="filter-btn" data-category="pulseiras">Pulseiras</button>
+                <button class="filter-btn" data-category="pingentes">Pingentes</button>
+            </div>
+            
+            <div class="catalog-search">
+                <input type="text" id="searchInput" placeholder="Buscar joias...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <!-- Grade de produtos agora é dinâmica e carregada via JavaScript -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Produtos serão carregados dinamicamente aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Care Section -->
+    <section class="care section" id="cuidados">
+        <div class="container">
+            <h2 class="section-title">Cuidados com sua Prata 925</h2>
+            <p class="section-subtitle">
+                Mantenha suas joias sempre brilhantes e duradouras seguindo estas orientações essenciais
+            </p>
+            
+            <div class="care-grid">
+                <div class="care-card fade-in">
+                    <div class="care-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3 class="care-title">Limpeza Regular</h3>
+                    <p class="care-description">
+                        Limpe suas joias com um pano macio e seco após cada uso. 
+                        Para limpeza profunda, use água morna com sabão neutro e seque completamente.
+                    </p>
+                </div>
+                
+                <div class="care-card fade-in">
+                    <div class="care-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3 class="care-title">Armazenamento</h3>
+                    <p class="care-description">
+                        Guarde suas peças em local seco, longe da umidade. 
+                        Use saquinhos individuais ou caixas forradas para evitar arranhões e oxidação.
+                    </p>
+                </div>
+                
+                <div class="care-card fade-in">
+                    <div class="care-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="care-title">Proteção</h3>
+                    <p class="care-description">
+                        Evite contato com produtos químicos, perfumes e cosméticos. 
+                        Retire suas joias antes de atividades físicas, banho ou piscina.
+                    </p>
+                </div>
+                
+                <div class="care-card fade-in">
+                    <div class="care-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="care-title">Uso Consciente</h3>
+                    <p class="care-description">
+                        Vista suas joias após aplicar maquiagem e perfume. 
+                        A prata 925 é durável, mas merece cuidado para manter seu brilho original.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="sobre">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image fade-in">
+                    <div class="about-image-wrapper">
+                        <img src="FOTO CLARAAA.jpeg" alt="Ana Ribeiro - CEO">
+                    </div>
+                </div>
+                
+                <div class="about-content fade-in">
+                    <h2>Sobre</h2>
+                    <h3>Ana Ribeiro - CEO</h3>
+                    <p>
+                        A AR Lua de Prata nasceu do meu amor por detalhes e pela beleza que reside nas pequenas coisas. 
+                        Sempre acreditei que uma joia não é apenas um acessório, mas uma extensão da personalidade de quem a usa.
+                    </p>
+                    <p>
+                        Com um olhar refinado para a elegância e a qualidade, seleciono cada peça com cuidado, 
+                        buscando trazer sofisticação acessível através da Prata 925. Cada joia conta uma história, 
+                        e meu objetivo é que ela faça parte da sua.
+                    </p>
+                    <p>
+                        Localizada em Itapajé, Ceará, a AR Lua de Prata é mais que uma loja de joias. 
+                        É um convite para você investir em si mesma, celebrar sua essência e brilhar com autenticidade.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-gem"></i>
+                            <span>Prata 925 Certificada</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Seleção Exclusiva</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-star"></i>
+                            <span>Qualidade Premium</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>Entrega Segura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section - TENDÊNCIAS -->
+    <section class="blog section" id="blog">
+        <div class="container">
+            <h2 class="section-title">Inspirações & Tendências</h2>
+            <p class="section-subtitle">Descubra as últimas tendências e dicas sobre joias de prata</p>
+            
+            <div class="blog-grid">
+                <article class="blog-card fade-in">
+                    <div class="blog-image">
+                        <span class="blog-date">15 Mar 2025</span>
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop" alt="Como combinar joias" data-article="1" style="cursor: pointer;">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Como Combinar Joias de Prata no Dia a Dia</h3>
+                        <p class="blog-excerpt">
+                            Descubra as melhores técnicas para criar looks elegantes e harmoniosos 
+                            combinando diferentes peças de prata no seu cotidiano.
+                        </p>
+                        <a href="#" class="blog-link" data-article="1">
+                            Ler mais
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="blog-card fade-in">
+                    <div class="blog-image">
+                        <span class="blog-date">10 Mar 2025</span>
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=400&fit=crop" alt="Tendências 2025" data-article="2" style="cursor: pointer;">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Tendências em Joias para 2026</h3>
+                        <p class="blog-excerpt">
+                            Conheça as principais tendências que estão dominando o mundo da joalheria 
+                            e como incorporá-las ao seu estilo pessoal.
+                        </p>
+                        <a href="#" class="blog-link" data-article="2">
+                            Ler mais
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="blog-card fade-in">
+                    <div class="blog-image">
+                        <span class="blog-date">05 Mar 2025</span>
+                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=400&fit=crop" alt="Prata 925" data-article="3" style="cursor: pointer;">
+                    </div>
+                    <div class="blog-content">
+                        <h3 class="blog-title">Por Que Escolher Prata 925?</h3>
+                        <p class="blog-excerpt">
+                            Entenda os benefícios da Prata 925, sua durabilidade, 
+                            qualidade e por que ela é a escolha perfeita para joias do dia a dia.
+                        </p>
+                        <a href="#" class="blog-link" data-article="3">
+                            Ler mais
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials section" id="depoimentos">
+        <div class="container">
+            <h2 class="section-title">O Que Dizem Nossas Clientes</h2>
+            <p class="section-subtitle">
+                A satisfação de quem confia na AR Lua de Prata é nossa maior conquista
+            </p>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-avatar">
+                        <img src="FOTO BEA SITE.jpeg" alt="Cliente">
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                       Amei a qualidade das peças! 
+                       Sem contar com o atendimento excepcional e a variedade de produtos, comprarei mais vezeeeees!🤍
+                    </p>
+                    <p class="testimonial-author">Beatriz Matos</p>
+                    <p class="testimonial-location">Itapajé, CE</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop" alt="Cliente">
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        Comprei um colar e brincos para um evento especial e recebi tantos elogios! 
+                        A prata tem um brilho incrível e a entrega foi super rápida. Recomendo muito!
+                    </p>
+                    <p class="testimonial-author">Juliana Costa</p>
+                    <p class="testimonial-location">Itapajé, CE</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-be9c29b29330?w=200&h=200&fit=crop" alt="Cliente">
+                    </div>
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        A AR Lua de Prata é sinônimo de sofisticação! As peças são lindas, delicadas e de altíssima qualidade. 
+                        Uso todos os dias e sempre recebo elogios. Vale cada centavo!
+                    </p>
+                    <p class="testimonial-author">Camila Oliveira</p>
+                    <p class="testimonial-location">Sobral, CE</p>
+                </div>
+            </div>
+            
+            <div class="testimonial-nav">
+                <span class="testimonial-dot active" data-slide="0"></span>
+                <span class="testimonial-dot" data-slide="1"></span>
+                <span class="testimonial-dot" data-slide="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="section-subtitle">
+                Estamos prontas para atender você e tirar todas as suas dúvidas
+            </p>
+            
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h3>Fale Conosco</h3>
+                    <p>
+                        Tem alguma dúvida sobre nossas joias? Quer saber mais sobre alguma peça específica? 
+                        Entre em contato conosco através dos canais abaixo ou preencha o formulário.
+                    </p>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-item-content">
+                            <h4>Localização</h4>
+                            <p>Itapajé - CE, Brasil</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-item-content">
+                            <h4>WhatsApp</h4>
+                            <p>(85) 85994034817</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-item-content">
+                            <h4>Instagram</h4>
+                            <p>@arluadeprata</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-item-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-item-content">
+                            <h4>Horário de Atendimento</h4>
+                            <p>Segunda a Sábado: 9h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form fade-in" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telefone (WhatsApp)</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="form-submit">
+                        Enviar Mensagem
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="contact-map fade-in">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63591.89847892937!2d-39.58!3d-3.69!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c0a8f0d0d0d0d0d%3A0x0!2sItapaj%C3%A9%2C%20CE!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about footer-section">
+                    <h3>AR Lua de Prata</h3>
+                    <p>
+                        Joias em Prata 925 que celebram a elegância e a sofisticação feminina. 
+                        Cada peça é selecionada com cuidado para realçar sua beleza única.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/ar.luadeprata/" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/558585994034817" target="_blank" class="social-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-links footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#catalogo">Catálogo</a></li>
+                        <li><a href="#cuidados">Cuidados</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links footer-section">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="#catalogo">Colares</a></li>
+                        <li><a href="#catalogo">Brincos</a></li>
+                        <li><a href="#catalogo">Anéis</a></li>
+                        <li><a href="#catalogo">Pulseiras</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links footer-section">
+                    <h4>Atendimento</h4>
+                    <ul>
+                        <li><a href="#contato">Contato</a></li>
+                        <li><a href="#depoimentos">Depoimentos</a></li>
+                        <li><a href="#blog">Tendências</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 AR Lua de Prata | Lua de Prata. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/558585994034817?text=Olá! Gostaria de conhecer as joias da AR Lua de Prata" 
+       target="_blank" 
+       class="whatsapp-float"
+       aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Meu Carrinho</h3>
+            <button class="cart-close" id="cartClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-body" id="cartBody">
+            <div id="cartItems">
+                <div class="cart-empty" id="cartEmpty">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Seu carrinho está vazio</p>
+                    <small>Adicione produtos para começar</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="cart-footer" id="cartFooter" style="display: none;">
+            <div class="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">R$ 0,00</span>
+                </div>
+                <div class="cart-summary-row cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">R$ 0,00</span>
+                </div>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn">
+                <i class="fab fa-whatsapp"></i>
+                Finalizar Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- Adicionando estrutura HTML para o modal de artigos -->
+    <!-- Blog Modal -->
+    <div class="blog-modal" id="blogModal">
+        <div class="blog-modal-content">
+            <div class="blog-modal-header">
+                <img id="modalImage" src="/placeholder.svg" alt="">
+                <button class="blog-modal-close" id="closeBlogModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="blog-modal-body">
+                <div class="blog-modal-date" id="modalDate"></div>
+                <h2 class="blog-modal-title" id="modalTitle"></h2>
+                <div class="blog-modal-text" id="modalText"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Adicionando modal de detalhes do produto -->
+    <div id="productModal" class="product-modal">
+        <div class="product-modal-content">
+            <button class="product-modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="product-modal-image">
+                <img id="modalProductImage" src="/placeholder.svg" alt="">
+                <span id="modalProductBadge" class="product-modal-badge" style="display: none;"></span>
+            </div>
+            <div class="product-modal-details">
+                <span id="modalProductCategory" class="product-modal-category"></span>
+                <h2 id="modalProductTitle" class="product-modal-title"></h2>
+                <div id="modalProductPrice" class="product-modal-price"></div>
+                <p id="modalProductDescription" class="product-modal-description"></p>
+                <ul class="product-modal-features">
+                    <li><i class="fas fa-check-circle"></i> Material de alta qualidade</li>
+                    <li><i class="fas fa-check-circle"></i> Acabamento premium</li>
+                    <li><i class="fas fa-check-circle"></i> Garantia de 6 meses</li>
+                    <li><i class="fas fa-check-circle"></i> Embalagem especial inclusa</li>
+                </ul>
+                <div>
+                    <p style="font-weight: 600; margin-bottom: 0.8rem; color: var(--color-black);">Tamanhos disponíveis:</p>
+                    <div class="product-modal-sizes">
+                        <div class="size-option">P</div>
+                        <div class="size-option active">M</div>
+                        <div class="size-option">G</div>
+                        <div class="size-option">Único</div>
+                    </div>
+                </div>
+                <div class="product-modal-actions">
+                    <button class="btn-add-cart" onclick="addToCartFromModal()">
+                        <i class="fas fa-shopping-cart"></i>
+                        Adicionar ao Carrinho
+                    </button>
+                    <a id="modalWhatsappLink" href="#" target="_blank" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Access Button -->
+    <button class="admin-access-btn" id="adminAccessBtn" aria-label="Acesso Admin" style="display: none;">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- Admin Login Modal -->
+    <div class="admin-login-modal" id="adminLoginModal">
+        <div class="admin-login-content">
+            <h2>Login Administrador</h2>
+            <!-- CHANGE: Adding email input field -->
+            <input type="email" id="adminEmail" placeholder="Email" required>
+            <!-- Adicionando wrapper para senha com botão de toggle -->
+            <div style="position: relative;">
+                <input type="password" id="adminPassword" placeholder="Senha" required style="width: 100%; padding-right: 45px;">
+                <button type="button" id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--color-text-light); font-size: 1.2rem;">
+                    <i class="fas fa-eye" id="passwordIcon"></i>
+                </button>
+            </div>
+            <!-- CHANGE: Adding error message display -->
+            <div class="admin-login-error" id="adminLoginError">Email ou senha incorretos</div>
+            <button id="adminLoginBtn" class="btn btn-primary" style="width: 100%;">Entrar</button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-panel-content">
+            <div class="admin-header">
+                <h1>Painel Administrativo</h1>
+                <button class="admin-close-btn" id="adminCloseBtn">Fechar</button>
+            </div>
+            
+            <div class="admin-sections">
+                <section class="admin-section">
+                    <h2>Adicionar Novo Produto</h2>
+                    <form id="addProductForm" class="admin-form">
+                        <div class="admin-form-group">
+                            <label for="newProductName">Nome do Produto</label>
+                            <input type="text" id="newProductName" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="newProductCategory">Categoria</label>
+                            <input type="text" id="newProductCategory" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="newProductPrice">Preço (Ex: 150,99)</label>
+                            <input type="text" id="newProductPrice" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="newProductImage">URL da Imagem</label>
+                            <input type="url" id="newProductImage" required>
+                        </div>
+                        <div class="admin-form-group">
+                            <label for="newProductBadge">Badge (Ex: Novo, Destaque)</label>
+                            <input type="text" id="newProductBadge">
+                        </div>
+                        <!-- Adicionando campo de descrição -->
+                        <div class="admin-form-group">
+                            <label for="newProductDescription">Descrição</label>
+                            <textarea id="newProductDescription" placeholder="Descrição do produto (opcional)" style="width: 100%; min-height: 100px; padding: 0.8rem; border: 2px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-body); resize: vertical;"></textarea>
+                        </div>
+                        <button type="submit" class="admin-add-btn">Adicionar Produto</button>
+                    </form>
+                </section>
+
+                <section class="admin-section">
+                    <h2>Gerenciar Produtos</h2>
+                    <!-- Adicionando abas para separar produtos do admin e produtos padrão -->
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" data-tab="all-products">Todos os Produtos</button>
+                    </div>
+                    <div id="allProductsTab" class="admin-tab-content active">
+                        <div id="allProductsList" class="admin-products-list">
+                            <!-- Todos os produtos serão carregados aqui -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== HEADER SCROLL EFFECT ====================
+        const header = document.getElementById('header');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        /* Script para atualizar navbar conforme a seção muda */
+        const sections = document.querySelectorAll('[id="inicio"], [id="catalogo"], [id="cuidados"], [id="sobre"], [id="blog"], [id="depoimentos"], [id="contato"]');
+        
+        function updateNavigation() {
+            let currentSection = 'inicio';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 300;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                    currentSection = section.id;
+                }
+            });
+            
+            // Remove classe 'active' de todos os links
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Adiciona classe 'active' ao link da seção atual
+            const activeLink = document.querySelector(`a[href="#${currentSection}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+        
+        window.addEventListener('scroll', () => {
+            updateNavigation();
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        updateNavigation();
+
+        // ==================== NAVIGATION ====================
+        
+        // CHANGE: Corrigindo filtros para funcionar com grade dinâmica
+        // ==================== CATALOG FILTERS ====================
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                const productCards = document.querySelectorAll('.product-card');
+                
+                productCards.forEach(card => {
+                    if (category === 'todos' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(30px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // ==================== SEARCH ====================
+        const searchInput = document.getElementById('searchInput');
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                const productName = card.querySelector('.product-name').textContent.toLowerCase();
+                const productCategory = card.querySelector('.product-category').textContent.toLowerCase();
+                
+                if (productName.includes(searchTerm) || productCategory.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // ==================== CART FUNCTIONALITY ====================
+        let cart = JSON.parse(localStorage.getItem('arLuaPrataCart')) || [];
+        
+        const cartBtn = document.getElementById('cartBtn');
+        const cartDrawer = document.getElementById('cartDrawer');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartClose = document.getElementById('cartClose');
+        const cartCount = document.getElementById('cartCount');
+        const cartItems = document.getElementById('cartItems');
+        const cartEmpty = document.getElementById('cartEmpty');
+        const cartFooter = document.getElementById('cartFooter');
+        const cartSubtotal = document.getElementById('cartSubtotal');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        
+        function openCart() {
+            cartDrawer.classList.add('open');
+            cartOverlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeCart() {
+            cartDrawer.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        
+        cartBtn.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+        
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+        
+        // Format price
+        function formatPrice(price) {
+            return `R$ ${price.toFixed(2).replace('.', ',')}`;
+        }
+        
+        // Parse price from string
+        function parsePrice(priceString) {
+            return parseFloat(priceString.replace('R$', '').replace(',', '.').trim());
+        }
+        
+        // Update cart display
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                cartEmpty.style.display = 'flex';
+                cartFooter.style.display = 'none';
+                cartItems.innerHTML = '<div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-cart"></i><p>Seu carrinho está vazio</p><small>Adicione produtos para começar</small></div>';
+            } else {
+                cartEmpty.style.display = 'none';
+                cartFooter.style.display = 'block';
+                
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item" data-id="${item.id}">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p class="cart-item-category">${item.category}</p>
+                            <p class="cart-item-price">${formatPrice(item.price)}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="cart-item-quantity">
+                                <button class="qty-btn" onclick="decreaseQuantity('${item.id}')">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span>${item.quantity}</span>
+                                <button class="qty-btn" onclick="increaseQuantity('${item.id}')">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Calculate totals
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartSubtotal.textContent = formatPrice(subtotal);
+                cartTotal.textContent = formatPrice(subtotal);
+            }
+            
+            updateCartCount();
+            saveCart();
+        }
+        
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('arLuaPrataCart', JSON.stringify(cart));
+        }
+        
+        // Add to cart
+        function addToCart(productCard) {
+            const productName = productCard.querySelector('.product-name').textContent;
+            const productPrice = parsePrice(productCard.querySelector('.product-price').textContent);
+            const productCategory = productCard.querySelector('.product-category').textContent;
+            const productImage = productCard.querySelector('.product-image img').src;
+            const productId = productName.toLowerCase().replace(/\s+/g, '-');
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    category: productCategory,
+                    image: productImage,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            
+            // Show feedback
+            const btn = productCard.querySelector('.btn-add-cart');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
+            btn.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.background = '';
+            }, 1500);
+        }
+        
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+        
+        // Increase quantity
+        function increaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity++;
+                updateCartDisplay();
+            }
+        }
+        
+        // Decrease quantity
+        function decreaseQuantity(productId) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                if (item.quantity > 1) {
+                    item.quantity--;
+                } else {
+                    removeFromCart(productId);
+                }
+                updateCartDisplay();
+            }
+        }
+        
+        // Checkout via WhatsApp
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) return;
+            
+            let message = 'Olá! Gostaria de fazer um pedido:%0A%0A';
+            
+            cart.forEach(item => {
+                message += `*${item.name}*%0A`;
+                message += `Quantidade: ${item.quantity}%0A`;
+                message += `Preço unitário: ${formatPrice(item.price)}%0A`;
+                message += `Subtotal: ${formatPrice(item.price * item.quantity)}%0A%0A`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `*Total: ${formatPrice(total)}*`;
+            
+            window.open(`https://wa.me/558585994034817?text=${message}`, '_blank');
+        });
+        
+        // Initialize cart display
+        updateCartDisplay();
+
+        // ==================== TESTIMONIALS SLIDER ====================
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            testimonialCards.forEach(card => card.classList.remove('active'));
+            testimonialDots.forEach(dot => dot.classList.remove('active'));
+            
+            testimonialCards[index].classList.add('active');
+            testimonialDots[index].classList.add('active');
+        }
+        
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+        
+        // Auto slide
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonialCards.length;
+            showSlide(currentSlide);
+        }, 5000);
+
+        // ==================== CONTACT FORM ====================
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            
+            const whatsappMessage = `Olá! Meu nome é ${name}.%0A%0AE-mail: ${email}%0ATelefone: ${phone}%0A%0AMensagem: ${message}`;
+            const whatsappUrl = `https://wa.me/558585994034817?text=${whatsappMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+            
+            contactForm.reset();
+        });
+
+        // ==================== FADE IN ON SCROLL ====================
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        fadeElements.forEach(element => {
+            fadeObserver.observe(element);
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== BLOG MODAL ====================
+        const blogModal = document.getElementById('blogModal');
+        const closeBlogModal = document.getElementById('closeBlogModal');
+        const blogLinks = document.querySelectorAll('.blog-link');
+
+        // Conteúdo completo dos artigos
+        const articles = {
+            '1': {
+                title: 'Como Combinar Joias de Prata no Dia a Dia',
+                date: '15 Mar 2025',
+                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop',
+                content: `
+                    <p>As joias de prata são peças versáteis e elegantes que podem transformar qualquer look. Veja como combiná-las com estilo:</p>
+                    
+                    <h3>1. A Regra dos Três</h3>
+                    <p>Evite exageros limitando-se a três peças principais: um colar delicado, brincos e um anel. Isso cria equilíbrio visual sem sobrecarregar.</p>
+                    
+                    <h3>2. Misture Texturas e Tamanhos</h3>
+                    <p>Combine peças de diferentes espessuras. Um colar robusto equilibra perfeitamente com brincos delicados, criando contraste interessante.</p>
+                    
+                    <h3>3. Empilhamento de Anéis</h3>
+                    <p>
+                        Misture anéis finos com alguns mais grossos, ou combine anéis lisos com outros que tenham detalhes. O segredo é a harmonia e a sua preferência pessoal.
+                    </p>
+                    
+                    <h3>4. Colares em Camadas</h3>
+                    <p>
+                        Use colares de diferentes comprimentos para criar um efeito de camadas. Comece com um colar mais curto e adicione outros mais longos.
+                    </p>
+                    
+                    <h3>5. Cores e Pedras</h3>
+                    <p>
+                        A prata combina com praticamente todas as cores de pedras. Se estiver usando joias com pedras coloridas, certifique-se de que a cor do seu look complemente.
+                    </p>
+                    
+                    <p>Lembre-se: o mais importante é que você se sinta confiante e confortável com as suas escolhas!</p>
+                `
+            },
+            '2': {
+                title: 'Tendências em Joias para 2026',
+                date: '10 Mar 2025',
+                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=400&fit=crop',
+                content: `
+                    <p>Prepare-se para brilhar! As tendências em joias para 2026 trazem um mix de elegância clássica com toques modernos e ousados. Veja o que vai estar em alta:</p>
+
+                    <h3>1. Minimalismo Reinventado</h3>
+                    <p>Peças delicadas e minimalistas continuam fortes, mas com um toque de originalidade. Pense em formas geométricas únicas, detalhes assimétricos e acabamentos polidos.</p>
+
+                    <h3>2. Peças Esculturais e Ousadas</h3>
+                    <p>Prepare-se para peças statement! Brincos grandes, colares com design diferenciado e pulseiras que chamam a atenção estarão em evidência, adicionando personalidade a qualquer look.</p>
+
+                    <h3>3. A Volta dos Berloques Personalizados</h3>
+                    <p>A febre dos berloques retorna com força total, permitindo que você conte sua história através de pingentes que representam suas paixões, memórias e conquistas.</p>
+
+                    <h3>4. Brilho e Texturas</h3>
+                    <p>O brilho da prata 925 será explorado em novas texturas, como acabamentos escovados, martelados e com efeitos de luz que capturam o olhar.</p>
+
+                    <h3>5. Sustentabilidade em Foco</h3>
+                    <p>A preocupação com o meio ambiente se reflete na escolha de materiais e processos de fabricação. Joias feitas com prata reciclada e práticas sustentáveis ganham destaque.</p>
+                    
+                    <p>Experimente estas tendências e deixe sua personalidade brilhar!</p>
+                `
+            },
+            '3': {
+                title: 'Por Que Escolher Prata 925?',
+                date: '05 Mar 2025',
+                image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&h=400&fit=crop',
+                content: `
+                    <p>A Prata 925 é uma escolha excelente para quem busca joias de alta qualidade, beleza e durabilidade. Mas o que torna essa liga tão especial?</p>
+
+                    <h3>1. Pureza e Qualidade</h3>
+                    <p>O termo "925" indica que a joia é composta por 92,5% de prata pura e 7,5% de outros metais (geralmente cobre). Essa combinação garante a maleabilidade da prata pura, mas confere a dureza e a resistência necessárias para o uso diário sem deformar.</p>
+
+                    <h3>2. Hipoalergênica</h3>
+                    <p>A prata 925 é uma ótima opção para pessoas com pele sensível ou alergia a outros metais, pois a quantidade de cobre adicionada é mínima e raramente causa reações adversas.</p>
+
+                    <h3>3. Durabilidade e Longevidade</h3>
+                    <p>Com os cuidados adequados, joias de Prata 925 podem durar uma vida inteira. Seu brilho e beleza se mantêm, tornando-as peças que podem ser passadas de geração em geração.</p>
+
+                    <h3>4. Versatilidade e Estilo</h3>
+                    <p>A prata 925 é incrivelmente versátil, combinando com todos os tons de pele e estilos. Do clássico ao moderno, ela se adapta a qualquer ocasião, do dia a dia a eventos especiais.</p>
+                    
+                    <h3>5. Acessibilidade</h3>
+                    <p>Comparada a outros metais preciosos como ouro e platina, a prata 925 oferece uma excelente relação custo-benefício, permitindo que você tenha peças lindas e de qualidade sem um investimento exorbitante.</p>
+                    
+                    <p>Invista em Prata 925 e desfrute de joias que combinam beleza, qualidade e valor!</p>
+                `
+            }
+        };
+
+        blogLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const articleId = this.dataset.article;
+                const articleData = articles[articleId];
+
+                if (articleData) {
+                    document.getElementById('modalTitle').textContent = articleData.title;
+                    document.getElementById('modalDate').textContent = articleData.date;
+                    document.getElementById('modalImage').src = articleData.image;
+                    document.getElementById('modalImage').alt = articleData.title;
+                    document.getElementById('modalText').innerHTML = articleData.content;
+                    blogModal.classList.add('open');
+                }
+            });
+        });
+
+        closeBlogModal.addEventListener('click', () => {
+            blogModal.classList.remove('open');
+        });
+
+        // Close modal if clicked outside the content
+        blogModal.addEventListener('click', (e) => {
+            if (e.target === blogModal) {
+                blogModal.classList.remove('open');
+            }
+        });
+
+        // Function to open product modal
+        function openProductModal(name, price, category, image, badge, description) {
+            document.getElementById('modalProductTitle').textContent = name;
+            document.getElementById('modalProductPrice').textContent = price;
+            document.getElementById('modalProductCategory').textContent = category;
+            document.getElementById('modalProductImage').src = image;
+            document.getElementById('modalProductImage').alt = name;
+
+            const modalBadge = document.getElementById('modalProductBadge');
+            if (badge) {
+                modalBadge.textContent = badge;
+                modalBadge.style.display = 'block';
+            } else {
+                modalBadge.style.display = 'none';
+            }
+
+            document.getElementById('modalProductDescription').textContent = description;
+
+            // Update WhatsApp link
+            const whatsappLink = document.getElementById('modalWhatsappLink');
+            const whatsappMessage = `Olá! Tenho interesse no produto: ${name}. Gostaria de mais informações.`;
+            whatsappLink.href = `https://wa.me/558585994034817?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Function to close product modal
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        // Function to add product from modal to cart
+        function addToCartFromModal() {
+            const productTitle = document.getElementById('modalProductTitle').textContent;
+            const productPrice = parsePrice(document.getElementById('modalProductPrice').textContent);
+            const productCategory = document.getElementById('modalProductCategory').textContent;
+            const productImage = document.getElementById('modalProductImage').src;
+            const productId = productTitle.toLowerCase().replace(/\s+/g, '-');
+
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: productTitle,
+                    price: productPrice,
+                    category: productCategory,
+                    image: productImage,
+                    quantity: 1
+                });
+            }
+            
+            updateCartDisplay();
+            closeProductModal(); // Close modal after adding to cart
+            
+            // Optional: Show confirmation message or animation
+            alert(`${productTitle} adicionado ao carrinho!`);
+        }
+
+        // ==================== ADMIN PANEL ====================
+        const adminAccessBtn = document.getElementById('adminAccessBtn');
+        const adminLoginModal = document.getElementById('adminLoginModal');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminCloseBtn = document.getElementById('adminCloseBtn');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminEmailInput = document.getElementById('adminEmail');
+        const adminPasswordInput = document.getElementById('adminPassword');
+        const adminLoginError = document.getElementById('adminLoginError');
+        const addProductForm = document.getElementById('addProductForm');
+        const allProductsList = document.getElementById('allProductsList'); // Changed from adminProductsList to allProductsList
+        const adminTabs = document.querySelectorAll('.admin-tab');
+        const adminTabContents = document.querySelectorAll('.admin-tab-content');
+        
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordIcon = document.getElementById('passwordIcon');
+        
+        if (togglePassword) {
+            togglePassword.addEventListener('click', () => {
+                const type = adminPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                adminPasswordInput.setAttribute('type', type);
+                
+                // Toggle icon
+                if (type === 'password') {
+                    passwordIcon.classList.remove('fa-eye-slash');
+                    passwordIcon.classList.add('fa-eye');
+                } else {
+                    passwordIcon.classList.remove('fa-eye');
+                    passwordIcon.classList.add('fa-eye-slash');
+                }
+            });
+        }
+        
+        // CHANGE: Adicionando atalho de teclado secreto (Ctrl+Shift+A) para abrir o painel admin
+        document.addEventListener('keydown', function(e) {
+            // Atalho: Ctrl + Shift + A
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+              e.preventDefault();
+              const adminLoginModal = document.getElementById('adminLoginModal');
+              if (adminLoginModal) {
+                adminLoginModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                const passwordInput = document.getElementById('adminPassword');
+                if (passwordInput) {
+                  passwordInput.focus();
+                }
+              }
+            }
+        });
+
+        // Também mantém o clique no botão caso ele seja ativado de outra forma
+        // const adminAccessBtn = document.getElementById('adminAccessBtn'); // Already declared above
+        // const adminLoginModal = document.getElementById('adminLoginModal'); // Already declared above
+
+        const AUTHORIZED_ADMINS = {
+            'diegosillvaa01@gmail.com': 'Aninha@11',
+            'beatriz@arluadeprata.com': 'senha123',
+            'clara@arluadeprata.com': 'senha123'
+        };
+
+        let isAdminLoggedIn = false;
+
+        // Admin Login
+        if (adminAccessBtn) {
+            adminAccessBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                if (adminLoginModal) {
+                    adminLoginModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        }
+
+        if (adminEmailInput && adminPasswordInput) {
+            const handleAdminLogin = () => {
+                const email = adminEmailInput.value.trim();
+                const password = adminPasswordInput.value;
+
+                if (AUTHORIZED_ADMINS[email] && AUTHORIZED_ADMINS[email] === password) {
+                    adminLoginModal.classList.remove('active');
+                    adminPanel.classList.add('active');
+                    adminEmailInput.value = '';
+                    adminPasswordInput.value = '';
+                    if (adminLoginError) {
+                        adminLoginError.classList.remove('show');
+                    }
+                    isAdminLoggedIn = true;
+                    loadAllProducts();
+                    displayAllProductsInAdmin();
+                } else {
+                    if (adminLoginError) {
+                        adminLoginError.classList.add('show');
+                    }
+                    adminPasswordInput.value = '';
+                }
+            };
+
+            adminEmailInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAdminLogin();
+                }
+            });
+
+            adminPasswordInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAdminLogin();
+                }
+            });
+
+            adminLoginBtn.addEventListener('click', handleAdminLogin);
+        }
+
+        if (adminCloseBtn) {
+            adminCloseBtn.addEventListener('click', () => {
+                adminPanel.classList.remove('active');
+                document.body.style.overflow = '';
+                isAdminLoggedIn = false;
+                loadAllProducts();
+            });
+        }
+
+        // Admin Tabs
+        adminTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                adminTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                adminTabContents.forEach(content => content.classList.remove('active'));
+                const tabId = `${tab.dataset.tab}Tab`;
+                const tabContent = document.getElementById(tabId);
+                if (tabContent) {
+                    tabContent.classList.add('active');
+                }
+            });
+        });
+
+        const defaultProducts = [
+            { id: 'colar-lua-crescente', name: 'Colar Lua Crescente', category: 'colares', price: 189.90, image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop', badge: 'Novo', description: 'Cada joia é cuidadosamente selecionada para realçar sua beleza única. Descubra peças atemporais que contam sua história com elegância e sofisticação.', isDefault: true },
+            { id: 'colar-minimalista', name: 'Colar Minimalista', category: 'colares', price: 149.90, image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop', badge: '', description: 'Um toque de elegância discreta para o seu dia a dia. Perfeito para quem ama a simplicidade sofisticada.', isDefault: true },
+            { id: 'brincos-argola-delicada', name: 'Brincos Argola Delicada', category: 'brincos', price: 129.90, image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop', badge: 'Destaque', description: 'Clássicas e atemporais, essas argolas delicadas são perfeitas para adicionar um toque de sofisticação a qualquer ocasião.', isDefault: true },
+            { id: 'brincos-estrela', name: 'Brincos Estrela', category: 'brincos', price: 99.90, image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?w=400&h=400&fit=crop', badge: '', description: 'Ilumine seu visual com estes brincos encantadores em formato de estrela. Um toque de magia para o seu dia.', isDefault: true },
+            { id: 'anel-solitario', name: 'Anel Solitário', category: 'aneis', price: 169.90, image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=400&fit=crop', badge: '', description: 'Um clássico atemporal, este anel solitário é perfeito para um presente especial ou para marcar um momento inesquecível.', isDefault: true },
+            { id: 'anel-triplo', name: 'Anel Triplo', category: 'aneis', price: 139.90, image: 'https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=400&h=400&fit=crop', badge: 'Novo', description: 'Três fileiras de elegância em um único anel. Moderno e sofisticado, perfeito para compor um mix de anéis.', isDefault: true },
+            { id: 'pulseira-elos', name: 'Pulseira Elos', category: 'pulseiras', price: 159.90, image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=400&fit=crop', badge: '', description: 'Uma pulseira de elos clássica e elegante, perfeita para adicionar um toque de brilho ao seu pulso. Versátil para qualquer ocasião.', isDefault: true },
+            { id: 'pulseira-berloque', name: 'Pulseira Berloque', category: 'pulseiras', price: 179.90, image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=400&h=400&fit=crop', badge: 'Destaque', description: 'Crie sua própria história com esta pulseira de berloques. Personalize-a com seus pingentes favoritos e mostre seu estilo único.', isDefault: true },
+            { id: 'pingente-coracao', name: 'Pingente Coração', category: 'pingentes', price: 89.90, image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop', badge: '', description: 'Um símbolo de amor e afeto, este pingente em forma de coração é uma adição delicada e significativa para sua coleção.', isDefault: true }
+        ];
+
+        function getVisibleProducts() {
+            const deletedProducts = JSON.parse(localStorage.getItem('deletedProducts') || '[]');
+            const savedProducts = JSON.parse(localStorage.getItem('adminAddedProducts') || '[]');
+            
+            // Filtra produtos padrão que não foram excluídos
+            const visibleDefaultProducts = defaultProducts.filter(p => !deletedProducts.includes(p.id));
+            
+            return [...visibleDefaultProducts, ...savedProducts];
+        }
+
+        function loadAllProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            if (!productsGrid) return;
+            
+            const allProducts = getVisibleProducts();
+            
+            productsGrid.innerHTML = allProducts.map(product => `
+                <div class="product-card fade-in" data-category="${product.category}">
+                    ${isAdminLoggedIn ? `
+                        <button class="product-delete-btn" onclick="deleteProductFromGrid('${product.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    ` : ''}
+                    <div class="product-image">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        <img src="${product.image}" alt="${product.name}" onclick="openProductModal('${product.name}', 'R$ ${product.price.toFixed(2).replace('.', ',')}', '${product.category}', '${product.image}', '${product.badge}', '${product.description || 'Produto de qualidade excepcional.'}')">
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-price">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+                        <div class="product-actions">
+                            <button class="btn-add-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                Adicionar
+                            </button>
+                            <a href="https://wa.me/558585994034817?text=Olá! Tenho interesse no ${product.name}" target="_blank" class="btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const newFadeElements = productsGrid.querySelectorAll('.fade-in');
+            newFadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+
+            attachCartListeners();
+        }
+
+        function attachCartListeners() {
+            document.querySelectorAll('.btn-add-cart').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const productCard = this.closest('.product-card');
+                    addToCart(productCard);
+                });
+            });
+        }
+
+        function displayAllProductsInAdmin() {
+            if (!allProductsList) return;
+            
+            const allProducts = getVisibleProducts();
+            
+            allProductsList.innerHTML = allProducts.map(product => `
+                <div class="admin-product-item">
+                    <img src="${product.image}" alt="${product.name}" class="admin-product-image">
+                    <div class="admin-product-info">
+                        <h3>${product.name}</h3>
+                        <p>${product.category.charAt(0).toUpperCase() + product.category.slice(1)} - ${formatPrice(product.price)}</p>
+                        ${product.badge ? `<span style="font-size: 0.8rem; color: var(--color-accent);">${product.badge}</span>` : ''}
+                        ${product.isDefault ? '<span style="font-size: 0.7rem; color: var(--color-text-light); display: block; margin-top: 0.3rem;">(Produto padrão)</span>' : '<span style="font-size: 0.7rem; color: var(--color-accent); display: block; margin-top: 0.3rem;">(Produto adicionado)</span>'}
+                    </div>
+                    <button class="admin-delete-btn" onclick="deleteProduct('${product.id}')">Excluir</button>
+                </div>
+            `).join('');
+        }
+
+        window.deleteProduct = function(productId) {
+            if (confirm('Tem certeza que deseja excluir este produto? Ele será removido da loja.')) {
+                console.log('[v0] Excluindo produto:', productId);
+                
+                // Verifica se é um produto padrão
+                const isDefaultProduct = defaultProducts.some(p => p.id === productId);
+                
+                if (isDefaultProduct) {
+                    // Adiciona à lista de produtos excluídos
+                    let deletedProducts = JSON.parse(localStorage.getItem('deletedProducts') || '[]');
+                    if (!deletedProducts.includes(productId)) {
+                        deletedProducts.push(productId);
+                        localStorage.setItem('deletedProducts', JSON.stringify(deletedProducts));
+                    }
+                } else {
+                    // Remove da lista de produtos adicionados pelo admin
+                    let adminProducts = JSON.parse(localStorage.getItem('adminAddedProducts') || '[]');
+                    adminProducts = adminProducts.filter(product => product.id !== productId);
+                    localStorage.setItem('adminAddedProducts', JSON.stringify(adminProducts));
+                }
+                
+                loadAllProducts();
+                displayAllProductsInAdmin();
+                console.log('[v0] Produto excluído com sucesso');
+            }
+        };
+
+        window.deleteProductFromGrid = function(productId) {
+            deleteProduct(productId);
+        };
+
+        // Add Product Form Submission
+        if (addProductForm) {
+            addProductForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('newProductName').value;
+                const category = document.getElementById('newProductCategory').value;
+                const priceStr = document.getElementById('newProductPrice').value;
+                const image = document.getElementById('newProductImage').value;
+                const badge = document.getElementById('newProductBadge').value;
+                const description = document.getElementById('newProductDescription').value || 'Produto de qualidade excepcional.';
+                
+                const price = parseFloat(priceStr.replace(',', '.'));
+                
+                if (isNaN(price)) {
+                    alert('Por favor, insira um preço válido (ex: 150,99)');
+                    return;
+                }
+                
+                const newProduct = {
+                    id: name.toLowerCase().replace(/\s+/g, '-') + '-' + Date.now(),
+                    name,
+                    category,
+                    price,
+                    image,
+                    badge,
+                    description,
+                    isDefault: false
+                };
+                
+                // Ensure 'addedProducts' exists in localStorage
+                let addedProducts = JSON.parse(localStorage.getItem('adminAddedProducts') || '[]');
+                addedProducts.push(newProduct);
+                localStorage.setItem('adminAddedProducts', JSON.stringify(addedProducts));
+                
+                loadAllProducts();
+                // filterProducts('todos'); // This function is not defined, removed
+                displayAllProductsInAdmin();
+                
+                addProductForm.reset();
+                alert('Produto adicionado com sucesso!');
+            });
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', loadAllProducts);
+        if (document.readyState !== 'loading') {
+            loadAllProducts();
+        }
+
+        // Event listener to close modal when clicking outside
+        document.addEventListener('click', (e) => {
+            // Close admin login modal
+            if (adminLoginModal && adminLoginModal.classList.contains('active') && 
+                !e.target.closest('.admin-login-content') && 
+                !e.target.closest('.admin-access-btn')) {
+                adminLoginModal.classList.remove('active');
+                document.body.style.overflow = '';
+                if (adminLoginError) {
+                    adminLoginError.classList.remove('show');
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
